@@ -42,7 +42,7 @@ export async function request<T>(
         if (parsed.email) headers['x-user-email'] = parsed.email;
         if (parsed.name) headers['x-user-name'] = parsed.name;
         if (parsed.workspaceId) headers['x-workspace-id'] = parsed.workspaceId;
-      } catch (e) {
+      } catch (_e) {
         // Ignore session parsing failures
       }
     }

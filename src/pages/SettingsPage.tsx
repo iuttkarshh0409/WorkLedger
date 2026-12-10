@@ -4,7 +4,7 @@ import { useSession } from '@app/SessionContext';
 import { useServices } from '@hooks/useServices';
 import { isDomainError } from '@lib/errors';
 import { ContributorRole, WorkspaceStatus } from '@domain';
-import type { AnyDomainError } from '@domain';
+import type { AnyDomainError, Workspace } from '@domain';
 import { clsx } from 'clsx';
 import { usePerformanceTracker } from '@infrastructure/logging';
 import { API_BASE_URL } from '@infrastructure/repositories/postgres/baseClient';
@@ -47,7 +47,7 @@ export function SettingsPage() {
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
 
-  const [workspace, setWorkspace] = useState<any>(null);
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [stats, setStats] = useState({ contributors: 0, assignments: 0, milestones: 0 });
   const [ownerName, setOwnerName] = useState('Unknown Owner');
   const [obsEnabled, setObsEnabled] = useState<boolean | null>(null);
@@ -91,8 +91,8 @@ export function SettingsPage() {
         assignments: assignmentsResult.length,
         milestones: milestonesResult.length,
       });
-    } catch (e: any) {
-      setError(e.message || 'Failed to load workspace settings.');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Failed to load workspace settings.');
     } finally {
       setLoading(false);
     }
@@ -141,8 +141,8 @@ export function SettingsPage() {
 
       setWorkspace(result);
       setIsEditing(false);
-    } catch (err: any) {
-      setSaveError(err.message || 'Failed to save changes.');
+    } catch (err: unknown) {
+      setSaveError(err instanceof Error ? err.message : 'Failed to save changes.');
     } finally {
       setSaving(false);
     }
@@ -180,8 +180,8 @@ export function SettingsPage() {
       sessionStorage.setItem('wl:toast', 'Workspace deleted successfully.');
       deleteDialogRef.current?.close();
       navigate('/demo-entry');
-    } catch (err: any) {
-      setDeleteError(err.message || 'Failed to delete workspace.');
+    } catch (err: unknown) {
+      setDeleteError(err instanceof Error ? err.message : 'Failed to delete workspace.');
     } finally {
       setDeleting(false);
     }

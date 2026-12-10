@@ -36,7 +36,7 @@ export class ActivityRepository implements IActivityRepository {
       try {
         const parsed = JSON.parse(stored);
         workspaceId = parsed.workspaceId || '';
-      } catch (e) {
+      } catch (_e) {
         // Ignore
       }
     }
